@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07120d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api2.warera.io; img-src 'self' https: data:">
+  <title>مركز إحصائيات العراق — بوابة القيادة لـ WarEra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <span id="hFlag"></span>
+    <div><h1>مركز إحصائيات العراق</h1><small id="hName">جارٍ التحميل…</small></div>
+    <button id="openDrawer">☰ القيادة والأدوات</button>
+  </header>
+
+  <div class="toolbar">
+    <select id="country" aria-label="الدولة"></select>
+    <input id="search" type="search" placeholder="ابحث في المعارك والمتبرعين والترتيب">
+    <button id="refresh">تحديث</button>
+    <button id="copy">نسخ التقرير</button>
+  </div>
+  <p id="status" role="status"></p>
+
+  <main>
+    <section data-tab="home">
+      <div id="kpis" class="grid"></div>
+      <h2>الترتيب العالمي</h2><div id="ranks" class="card scroll"></div>
+      <h2>مقارنة دولتين</h2>
+      <div class="card"><select id="other" aria-label="دولة المقارنة"></select><div id="compare" class="scroll"></div></div>
+      <h2>تطور الضرر الأسبوعي</h2><div id="history" class="card"></div>
+    </section>
+
+    <section data-tab="defense" hidden>
+      <div id="infra" class="grid"></div>
+      <h2>رادار التنبيهات</h2><div id="radar" class="card"></div>
+      <h2>الحروب الجارية</h2><div id="battles"></div>
+      <h2>صدارة الوحدات العسكرية (الأسبوع)</h2><div id="mus" class="card"></div>
+    </section>
+
+    <section data-tab="economy" hidden>
+      <div id="money" class="grid"></div>
+      <h2>التبرعات حسب اليوم</h2><div id="chart" class="card"></div>
+      <h2>المتبرعون</h2>
+      <p><button class="csv">تصدير CSV</button> <button id="donJson">تصدير JSON</button></p>
+      <div id="donors" class="card scroll"></div>
+    </section>
+
+    <section data-tab="foreign" hidden>
+      <h2>التحالف الرسمي</h2><div id="alliance" class="card"></div>
+      <h2>الحلفاء المباشرون</h2><div id="allies" class="card chips"></div>
+      <h2>الملخص التنفيذي</h2><pre id="summary" class="card" dir="ltr"></pre>
+    </section>
+
+    <section data-tab="ministries" hidden>
+      <div class="grid">
+        <button class="card go" data-go="home">🏛️ النظرة العامة والمقارنة</button>
+        <button class="card go" data-go="defense">🛡️ وزارة الدفاع</button>
+        <button class="card go" data-go="economy">💰 وزارة الاقتصاد</button>
+        <button class="card go" data-go="foreign">🌍 وزارة الخارجية</button>
+      </div>
+      <h2>تقرير القادة</h2>
+      <div class="card">
+        <textarea id="report" rows="14" readonly></textarea>
+        <button id="copyReport">نسخ لتيليغرام / ديسكورد</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-go="home" class="on">الرئيسية</button>
+    <button data-go="defense">الدفاع</button>
+    <button data-go="economy">الاقتصاد</button>
+    <button data-go="foreign">الخارجية</button>
+    <button data-go="ministries">الوزارات</button>
+  </nav>
+
+  <aside id="drawer" hidden>
+    <button id="closeDrawer">✕ إغلاق</button>
+    <h2>أقسام القيادة والأدوات</h2>
+    <label>توكن API (اختياري)<input id="token" type="password" placeholder="wae_..." autocomplete="off"></label>
+    <p><button id="saveToken">حفظ</button> <button id="clearToken">مسح</button></p>
+    <label><input id="auto" type="checkbox"> تحديث تلقائي كل 60 ثانية</label>
+    <p><button id="countryJson">بيانات الدولة JSON</button> <button class="csv">التبرعات CSV</button></p>
+    <p id="updated">—</p>
+    <button data-go="home">الرئيسية</button>
+    <button data-go="defense">الدفاع</button>
+    <button data-go="economy">الاقتصاد</button>
+    <button data-go="foreign">الخارجية</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
